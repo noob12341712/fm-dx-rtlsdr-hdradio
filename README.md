@@ -12,8 +12,8 @@ Use an RTL-SDR dongle as the tuner for [FM-DX Webserver](https://github.com/Noob
 |---|---|
 | `rtl_xdrd.py` | Analog FM tuner. Looks like an xdrd tuner to the webserver. |
 | `hd_server.py` | Takes over the dongle while HD is on and runs `nrsc5`. |
-| `plugins/hdradio.js` | Plugin entry file. |
-| `plugins/hdradio/` | The browser and server halves of the plugin. |
+| `hdradio.js` | Plugin entry file. |
+| `hdradio/` | The browser and server halves of the plugin. |
 
 ## What you need
 
@@ -60,7 +60,7 @@ Run the `source` and `export` lines again in every new terminal window.
 
 ## 3. Install the plugin
 
-Copy the **contents** of this project's `plugins` folder into the webserver's `plugins` folder:
+Copy `hdradio.js` and the `hdradio` folder from this project into the webserver's `plugins` folder:
 
 ```
 fm-dx-webserver/
@@ -134,7 +134,7 @@ Run either program with `--help` for the full list.
 
 ### HD logo
 
-`plugins/hdradio/hd-logo.png` is included and used for the HD light. To change it, replace the file with another transparent PNG (under 350 KB) and refresh the page.
+`hdradio/hd-logo.png` is included and used for the HD light. To change it, replace the file with another transparent PNG (under 350 KB) and refresh the page.
 
 ## Windows and Linux (untested)
 
