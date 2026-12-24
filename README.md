@@ -76,27 +76,35 @@ Keep `rtl_xdrd.py` and `hd_server.py` together in one folder. `hd_server.py` imp
 
 ## 4. Start the two radio programs
 
-Pick a password and use it in place of `yourpassword` everywhere.
+First find the number of your virtual cable:
+
+```bash
+python3 rtl_xdrd.py --list-audio
+```
+
+The commands below use `0`. Replace it with the number shown next to `BlackHole 2ch` on your computer.
 
 Terminal 1:
 
 ```bash
-python3 rtl_xdrd.py --audio-device "BlackHole 2ch" --password yourpassword --deemph 75
+python3 rtl_xdrd.py --audio-device 0 --gain 30 --password 12345678
 ```
 
 Terminal 2:
 
 ```bash
-python3 hd_server.py --audio-device "BlackHole 2ch" --xdr-password yourpassword
+python3 hd_server.py --audio-device 0 --xdr-password 12345678 --gain auto --hd-timeout 0
 ```
 
-`--deemph 75` is for the Americas. Use 50 elsewhere for analog FM. To see audio device names, run `python3 rtl_xdrd.py --list-audio`.
+- `--hd-timeout 0` keeps HD on even when no HD signal is found.
+- `12345678` is an example password. If you change it, use the new one in both commands and in the webserver.
+- In the Americas, add `--deemph 75` to the first command for correct analog FM tone.
 
 ## 5. Set up FM-DX Webserver
 
 Start the webserver and open its setup page.
 
-1. **Tuner:** choose TCP/IP, IP `127.0.0.1`, port `7373`, and your password.
+1. **Tuner:** choose TCP/IP, IP `127.0.0.1`, port `7373`, password `12345678`.
 2. **Audio device:** choose `BlackHole 2ch`.
 3. **Identification & Map:** enter your latitude and longitude (used for transmitter lookup).
 4. **Plugins:** select **HD Radio**.
