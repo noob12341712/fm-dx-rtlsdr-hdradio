@@ -76,35 +76,49 @@ Keep `rtl_xdrd.py` and `hd_server.py` together in one folder. `hd_server.py` imp
 
 ## 4. Start the two radio programs
 
-First find the number of your virtual cable:
+### Find your audio device number
+
+`--audio-device` takes a number, and it differs from computer to computer. List your devices:
 
 ```bash
 python3 rtl_xdrd.py --list-audio
 ```
 
-The commands below use `0`. Replace it with the number shown next to `BlackHole 2ch` on your computer.
+You will see something like this (yours will differ):
+
+```
+  0 BlackHole 2ch, Core Audio (2 in, 2 out)
+> 1 MacBook Pro Microphone, Core Audio (1 in, 0 out)
+< 2 MacBook Pro Speakers, Core Audio (0 in, 2 out)
+```
+
+The number at the start of each line is the device number. Find your virtual cable (`BlackHole 2ch` on a Mac, `CABLE Input` on Windows) and use its number. It must show `2 out`. The `>` and `<` marks only show the computer's default devices.
+
+Numbers can change when you plug in or remove audio hardware, so check again if the sound goes missing.
+
+### Run the programs
+
+Replace `NUMBER` with your device number and `yourpassword` with a password you choose.
 
 Terminal 1:
 
 ```bash
-python3 rtl_xdrd.py --audio-device 0 --gain 30 --password 12345678
+python3 rtl_xdrd.py --audio-device NUMBER --password yourpassword --deemph 75
 ```
 
 Terminal 2:
 
 ```bash
-python3 hd_server.py --audio-device 0 --xdr-password 12345678 --gain auto --hd-timeout 0
+python3 hd_server.py --audio-device NUMBER --xdr-password yourpassword
 ```
 
-- `--hd-timeout 0` keeps HD on even when no HD signal is found.
-- `12345678` is an example password. If you change it, use the new one in both commands and in the webserver.
-- In the Americas, add `--deemph 75` to the first command for correct analog FM tone.
+`--deemph 75` is for the Americas. Use 50 elsewhere for analog FM.
 
 ## 5. Set up FM-DX Webserver
 
 Start the webserver and open its setup page.
 
-1. **Tuner:** choose TCP/IP, IP `127.0.0.1`, port `7373`, password `12345678`.
+1. **Tuner:** choose TCP/IP, IP `127.0.0.1`, port `7373`, and your password.
 2. **Audio device:** choose `BlackHole 2ch`.
 3. **Identification & Map:** enter your latitude and longitude (used for transmitter lookup).
 4. **Plugins:** select **HD Radio**.
